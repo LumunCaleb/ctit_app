@@ -6,7 +6,7 @@ module.exports = {
     './lib/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
-    container: { center: true, padding: '1.25rem', screens: { '2xl': '1200px' } },
+    container: { center: true, padding: { DEFAULT: '1.25rem', lg: '2rem' }, screens: { sm: '640px', md: '768px', lg: '1024px', xl: '1280px' } },
     extend: {
       fontFamily: {
         sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
@@ -64,6 +64,7 @@ module.exports = {
           '100%': { top: '16px', opacity: 0 },
         },
         blink: { '0%, 49%': { opacity: 1 }, '50%, 100%': { opacity: 0 } },
+        'pan-r': { '0%': { transform: 'scale(1.1) translateX(-3%)' }, '100%': { transform: 'scale(1.1) translateX(3%)' } },
         'drift-l': { '0%, 100%': { transform: 'translateX(0)' }, '50%': { transform: 'translateX(-6px)' } },
         'drift-r': { '0%, 100%': { transform: 'translateX(0)' }, '50%': { transform: 'translateX(6px)' } },
         glow: { '0%, 100%': { opacity: 0.12 }, '50%': { opacity: 0.32 } },
@@ -78,6 +79,7 @@ module.exports = {
         marquee: 'marquee 40s linear infinite',
         'packet-up': 'packet-up 3.2s ease-in-out infinite',
         blink: 'blink 1s steps(1) infinite',
+        'pan-r': 'pan-r 5s linear both',
         'drift-l': 'drift-l 6s ease-in-out infinite',
         'drift-r': 'drift-r 6s ease-in-out infinite',
         glow: 'glow 4s ease-in-out infinite',

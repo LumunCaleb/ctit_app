@@ -44,7 +44,7 @@ export default function Contact() {
         subtitle="Tell us about your project, partnership idea or question."
       />
 
-      <section className="container pb-24">
+      <section className="container pb-16 lg:pb-20">
         <div className="grid gap-8 lg:grid-cols-5">
           <div className="space-y-4 lg:col-span-2">
             {[
