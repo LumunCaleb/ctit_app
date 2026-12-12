@@ -33,7 +33,7 @@ export default function Services() {
         </div>
       </PageHero>
 
-      <section className="container space-y-24 pb-24">
+      <section className="container space-y-24 pb-16 lg:pb-20">
         {services.map((s, idx) => {
           const t = tone[s.color];
           const flip = idx % 2 === 1;
@@ -80,7 +80,7 @@ export default function Services() {
       </section>
 
       {/* How it fits together */}
-      <section className="relative overflow-hidden bg-brand-950 py-24">
+      <section className="relative overflow-hidden bg-brand-950 py-16 lg:py-20">
         <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
         <div className="container relative grid items-center gap-14 lg:grid-cols-2">
           <div>

@@ -17,10 +17,10 @@ export default function About() {
       />
 
       {/* Story */}
-      <section className="container pb-24">
+      <section className="container pb-16 lg:pb-20">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal from="left">
-            <Picture src="/images/workshop.svg" alt="Our engineering workshop" className="shadow-2xl shadow-brand-900/10" />
+            <Picture src="/images/photos/workshop.jpg" alt="Our engineering workshop" className="shadow-2xl shadow-brand-900/10" />
           </Reveal>
           <div>
             <SectionHeader
@@ -55,7 +55,7 @@ export default function About() {
       </section>
 
       {/* Vision & mission */}
-      <section className="container pb-24">
+      <section className="container pb-16 lg:pb-20">
         <div className="grid gap-6 md:grid-cols-2">
           <Reveal from="left" className="relative overflow-hidden rounded-3xl bg-brand-950 p-8 text-slate-300 md:p-10">
             <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
@@ -77,10 +77,10 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section className="bg-slate-50/70 py-24">
+      <section className="bg-slate-50/70 py-16 lg:py-20">
         <div className="container">
           <SectionHeader center eyebrow="Core values" title="What we stand for" subtitle="Eight principles that shape how we hire, build and partner." />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
               <Reveal key={v.name} delay={(i % 4) * 90} className="card card-hover h-full">
                 <IconBadge name={v.icon} color={['brand', 'accent', 'leaf'][i % 3]} />

@@ -27,15 +27,12 @@ export default function Navbar() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  // On the dark home hero a pure-white bar is too loud, so the home page uses a soft milky tone.
-  const milky = pathname === '/';
-
   return (
     // Full-width bar flush with the top. Bar height (64px / 80px) matches the
     // -mt-16 / md:-mt-20 on page heroes.
     <header className="sticky top-0 z-50">
       <nav
-        className={`border-b border-slate-900/5 transition-shadow duration-300 ${milky ? 'bg-[#e2e7ef]' : 'bg-white'} ${
+        className={`border-b border-slate-900/5 transition-shadow duration-300 bg-white ${
           scrolled || open ? 'shadow-xl shadow-brand-950/10' : 'shadow-lg shadow-brand-950/5'
         }`}
       >

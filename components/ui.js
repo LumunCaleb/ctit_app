@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Icon from './Icon';
-import { CircuitLines, Reveal } from './motion';
+import { CircuitLines, Reveal, Slideshow } from './motion';
 
 // Tailwind needs full class names in source, so map tones to literal classes.
 export const tone = {
@@ -57,8 +57,8 @@ export function PageHero({ eyebrow, title, subtitle, children }) {
   return (
     <section className="relative -mt-16 overflow-hidden pt-16 md:-mt-20 md:pt-20">
       <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" aria-hidden="true" />
-      <div className="absolute -top-40 left-1/2 h-[480px] w-[880px] -translate-x-1/2 animate-glow rounded-full bg-gradient-to-r from-brand-300 via-accent-200 to-leaf-200 blur-3xl" aria-hidden="true" />
-      <div className="container relative py-20 text-center md:py-28">
+      <div className="absolute -top-40 left-1/2 h-[480px] w-[880px] -translate-x-1/2 animate-glow rounded-full bg-gradient-to-r from-brand-200 via-accent-100 to-brand-200 blur-3xl opacity-70" aria-hidden="true" />
+      <div className="container relative py-16 text-center md:py-20">
         {eyebrow && <span className="eyebrow animate-fade-up">{eyebrow}</span>}
         <h1 className="mx-auto mt-5 max-w-3xl animate-fade-up text-4xl font-extrabold leading-tight [animation-delay:80ms] sm:text-5xl md:text-6xl">
           {title}
@@ -74,15 +74,17 @@ export function PageHero({ eyebrow, title, subtitle, children }) {
   );
 }
 
-const catColor = { Embedded: 'bg-accent-500', Software: 'bg-brand-500', Engineering: 'bg-leaf-500' };
-
-export function ProjectCard({ project, delay = 0 }) {
+export function ProjectCard({ project, delay = 0, index = 0 }) {
   return (
     <Reveal delay={delay} className="group">
       <div className="relative">
-        <Picture src={project.image} alt={project.title} />
+        {project.images?.length > 1 ? (
+          <Slideshow slides={project.images.map((src) => ({ src, alt: project.title }))} offset={(index % 3) * 1100} interval={3400} />
+        ) : (
+          <Picture src={project.image} alt={project.title} />
+        )}
         <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink backdrop-blur">
-          <span className={`h-1.5 w-1.5 rounded-full ${catColor[project.category]}`} /> {project.category}
+          <span className="h-1.5 w-1.5 rounded-full bg-accent-500" /> {project.category}
         </span>
       </div>
       <h3 className="mt-5 text-lg font-bold transition group-hover:text-brand-700">{project.title}</h3>
@@ -103,9 +105,9 @@ export function CTABand({
   text = 'From a single prototype to a full installation — tell us what you’re building and we’ll help you make it real.',
 }) {
   return (
-    <section className="container py-20">
+    <section className="container py-12 lg:py-16">
       <Reveal from="scale">
-        <div className="relative overflow-hidden rounded-3xl bg-brand-950 px-6 py-14 text-center sm:px-12 md:py-20">
+        <div className="relative overflow-hidden rounded-3xl bg-brand-950 px-6 py-12 text-center sm:px-12 md:py-16">
           <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
           <CircuitLines />
           <div className="absolute -right-24 -top-24 h-72 w-72 animate-glow rounded-full bg-accent-500 blur-3xl" aria-hidden="true" />

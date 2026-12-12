@@ -37,7 +37,7 @@ export default function Projects() {
       <section className="container pb-12">
         <div key={filter} className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((p, i) => (
-            <ProjectCard key={p.title} project={p} delay={(i % 3) * 100} />
+            <ProjectCard key={p.title} project={p} index={i} delay={(i % 3) * 100} />
           ))}
         </div>
       </section>

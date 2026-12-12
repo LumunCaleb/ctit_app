@@ -21,7 +21,7 @@ export function Reveal({ children, delay = 0, className = '', as: Tag = 'div', f
           io.disconnect();
         }
       },
-      { rootMargin: '0px 0px -10% 0px' }
+      { rootMargin: '0px 0px 15% 0px' }
     );
     io.observe(el);
     return () => io.disconnect();
@@ -39,12 +39,6 @@ export function Reveal({ children, delay = 0, className = '', as: Tag = 'div', f
   );
 }
 
-const toolDot = {
-  software: 'bg-brand-400 shadow-brand-400/60',
-  embedded: 'bg-accent-400 shadow-accent-400/60',
-  power: 'bg-leaf-400 shadow-leaf-400/60',
-};
-
 /* Endless horizontal strip of tool / platform names (on a dark band). */
 export function Marquee() {
   const row = [...tools, ...tools];
@@ -57,7 +51,7 @@ export function Marquee() {
             aria-hidden={i >= tools.length}
             className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 font-mono text-sm font-medium text-slate-100 backdrop-blur transition hover:border-white/25 hover:bg-white/10"
           >
-            <span className={`h-2 w-2 rounded-full shadow-[0_0_8px_1px] ${toolDot[t.domain]}`} />
+            <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />
             {t.name}
           </span>
         ))}
@@ -257,5 +251,142 @@ export function CircuitLines({ className = '' }) {
         </g>
       ))}
     </svg>
+  );
+}
+
+/*
+ * Cross-fading photo slideshow. Each slide shows for `interval` ms, then fades into the next.
+ * slides: [{ src, alt, label?, caption? }]. `offset` staggers start times so cards on one page
+ * don't all change at the same moment. Pauses on hover and respects reduced-motion settings.
+ */
+export function Slideshow({
+  slides,
+  interval = 3200,
+  offset = 0,
+  aspect = 'aspect-[4/3]',
+  rounded = 'rounded-3xl',
+  className = '',
+  captions = false,
+}) {
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const many = slides.length > 1;
+
+  useEffect(() => {
+    if (!many || paused || prefersReduced()) return;
+    let timer;
+    const start = setTimeout(() => {
+      setIdx((i) => (i + 1) % slides.length);
+      timer = setInterval(() => setIdx((i) => (i + 1) % slides.length), interval);
+    }, interval + offset);
+    return () => {
+      clearTimeout(start);
+      clearInterval(timer);
+    };
+  }, [many, paused, interval, offset, slides.length]);
+
+  const current = slides[idx];
+  return (
+    <div
+      className={`relative overflow-hidden ${rounded} bg-brand-950 ring-1 ring-slate-900/5 ${aspect} ${className}`}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {slides.map((s, i) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={s.src}
+          src={s.src}
+          alt={i === idx ? s.alt : ''}
+          aria-hidden={i !== idx}
+          loading={i === 0 ? 'eager' : 'lazy'}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
+            i === idx ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      ))}
+
+      {captions && current.caption && (
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 via-brand-950/50 to-transparent p-5 pt-16">
+          <div key={idx} className="animate-fade-up">
+            {current.label && (
+              <span className="inline-flex rounded-full bg-accent-500 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white">
+                {current.label}
+              </span>
+            )}
+            <p className="mt-2 text-base font-semibold text-white">{current.caption}</p>
+          </div>
+        </div>
+      )}
+
+      {many && (
+        <div className="absolute right-4 top-4 flex gap-1.5">
+          {slides.map((s, i) => (
+            <span
+              key={s.src}
+              className={`h-1.5 rounded-full bg-white transition-all duration-500 ${i === idx ? 'w-5 opacity-100' : 'w-1.5 opacity-50'}`}
+            />
+          ))}
+        </div>
+      )}
+      <div className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/10" />
+    </div>
+  );
+}
+
+/*
+ * Home hero showcase: photos flow in from the left, drift slowly to the right, then flow out
+ * to the right while the next one arrives. No frame: the edges are feathered so each photo
+ * melts into the page background. Caption sits underneath.
+ */
+export function HeroFlow({ slides, interval = 3800 }) {
+  const [idx, setIdx] = useState(0);
+  const [prev, setPrev] = useState(-1);
+
+  useEffect(() => {
+    if (slides.length < 2 || prefersReduced()) return;
+    const t = setInterval(() => {
+      setIdx((i) => {
+        setPrev(i);
+        return (i + 1) % slides.length;
+      });
+    }, interval);
+    return () => clearInterval(t);
+  }, [slides.length, interval]);
+
+  const current = slides[idx];
+  return (
+    <div>
+      <div className="relative aspect-[4/3] overflow-hidden [mask-image:radial-gradient(ellipse_66%_62%_at_center,black_40%,transparent_100%)]">
+        {slides.map((s, i) => {
+          const state = i === idx ? 'opacity-100 translate-x-0' : i === prev ? 'opacity-0 translate-x-[12%]' : 'opacity-0 -translate-x-[12%]';
+          return (
+            <div
+              key={s.src}
+              aria-hidden={i !== idx}
+              className={`absolute inset-0 transition-[opacity,transform] duration-[1400ms] ease-in-out ${state}`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                key={i === idx ? `on-${idx}` : 'off'}
+                src={s.src}
+                alt={i === idx ? s.alt : ''}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                style={i === idx ? { animationDuration: `${interval + 1400}ms` } : undefined}
+                className={`h-full w-full object-cover ${i === idx ? 'animate-pan-r' : 'scale-110'}`}
+              />
+            </div>
+          );
+        })}
+      </div>
+      <div className="mt-2 flex min-h-[3.5rem] items-center justify-center gap-3 text-center">
+        <div key={idx} className="animate-fade-up">
+          <span className="inline-flex rounded-full bg-accent-50 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-accent-700 ring-1 ring-accent-200">
+            {current.label}
+          </span>
+          <p className="mt-1.5 text-sm font-semibold text-ink">{current.caption}</p>
+        </div>
+      </div>
+    </div>
   );
 }

@@ -32,15 +32,15 @@ export default function Training() {
         </div>
       </PageHero>
 
-      <section className="container pb-24">
+      <section className="container pb-16 lg:pb-20">
         <Reveal from="scale">
           <Picture src={training.image} alt="Hands-on training session" aspect="aspect-[16/9]" className="shadow-2xl shadow-brand-900/10" />
         </Reveal>
       </section>
 
-      <section id="tracks" className="container scroll-mt-28 pb-24">
+      <section id="tracks" className="container scroll-mt-28 pb-16 lg:pb-20">
         <SectionHeader center eyebrow="Tracks" title="Choose your path" subtitle="Every track ends with a real project you build yourself." />
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
           {training.tracks.map((t, i) => (
             <Reveal key={t.title} delay={(i % 2) * 120} className="card card-hover flex flex-col">
               <div className="flex items-center gap-4">
@@ -63,12 +63,12 @@ export default function Training() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-brand-950 py-24">
+      <section className="relative overflow-hidden bg-brand-950 py-16 lg:py-20">
         <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
         <CircuitLines className="opacity-70" />
         <div className="container relative">
           <SectionHeader dark center eyebrow="How it works" title="From first circuit to first job" />
-          <div className="mt-14 grid gap-6 md:grid-cols-4">
+          <div className="mt-10 grid gap-6 md:grid-cols-4">
             {journey.map((j, i) => (
               <Reveal key={j.title} delay={i * 130} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur">
                 <div className="flex items-center justify-between">
@@ -85,9 +85,9 @@ export default function Training() {
         </div>
       </section>
 
-      <section className="container py-24">
+      <section className="container py-16 lg:py-20">
         <SectionHeader center eyebrow="Who it’s for" title="Built for people who want to build" />
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {training.audiences.map((a, i) => (
             <Reveal key={a.title} delay={i * 100} className="card text-center">
               <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
